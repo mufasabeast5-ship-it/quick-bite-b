@@ -1,0 +1,10 @@
+{
+  "name": "quick-bite-backend",
+  "version": "1.0.0",
+  "description": "Quick Bite PHP Backend",
+  "scripts": {
+    "dev": "C:\\xampp\\php\\php.exe -S 0.0.0.0:8000"
+  },
+  "author": "",
+  "license": "ISC"
+}

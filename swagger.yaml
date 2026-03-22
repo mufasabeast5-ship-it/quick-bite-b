@@ -1,0 +1,137 @@
+openapi: 3.0.0
+info:
+  title: Quick Bite API
+  description: API documentation for the Quick Bite backend.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: UID
+paths:
+  /login.php:
+    post:
+      summary: User Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: user@example.com
+                password:
+                  type: string
+                  example: password123
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  user:
+                    type: object
+        '401':
+          description: Invalid credentials
+  /signup.php:
+    post:
+      summary: User Registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '201':
+          description: Created successfully
+  /get_foods.php:
+    get:
+      summary: Get list of foods
+      responses:
+        '200':
+          description: A list of foods
+  /get_food.php:
+    get:
+      summary: Get details of a single food item
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Food details
+  /place_order.php:
+    post:
+      summary: Place a new order
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                # Add expected payload here based on typical app
+                items:
+                  type: array
+                  items:
+                    type: object
+                total:
+                  type: number
+      responses:
+        '200':
+          description: Order placed
+  /get_my_orders.php:
+    get:
+      summary: Get user's orders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User orders
+  /get_profile.php:
+    get:
+      summary: Get user profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile details
+  # Admin Endpoints
+  /add_food.php:
+    post:
+      summary: Add a new food item (Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Food added
+  /get_all_orders.php:
+    get:
+      summary: Get all orders (Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: All orders list
